@@ -58,6 +58,7 @@ jobs:
       - name: Publish package
         if: steps.check_version_change.outputs.should_publish == 'true'
         # 如果版本已更改，则发布包
-        run: npm publish
+        run: npm publish --otp ${{ secrets.NPM_OTP }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_OTP: ${{ secrets.NPM_OTP }}
